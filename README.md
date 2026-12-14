@@ -72,3 +72,7 @@ de usuarios.
 - Queda pendiente usar el mapa para poder ubicar realmente un tienda en el
 
 - Queda pendiente el uso real de imagenes dentro de la app
+
+## Video demostración 
+
+https://youtu.be/0KJIB_0ZRBU?si=gVCJ7MuK9KdGZd0U
