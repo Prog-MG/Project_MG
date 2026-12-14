@@ -11,7 +11,7 @@ import androidx.appcompat.app.AlertDialog
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
-import com.example.geekfindermg.data.memory.GeekMemoryManager
+import com.example.geekfindermg.data.local.GeekDbRepository
 import com.example.geekfindermg.viewmodel.StoreDetailViewModel
 
 class StoreDetailActivity : AppCompatActivity() {
@@ -23,7 +23,9 @@ class StoreDetailActivity : AppCompatActivity() {
 
     private var storeId: Long = -1L
 
-    private val viewModel = StoreDetailViewModel(GeekMemoryManager.instance)
+    private val viewModel by lazy {
+        StoreDetailViewModel(GeekDbRepository.getInstance(applicationContext))
+    }
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)

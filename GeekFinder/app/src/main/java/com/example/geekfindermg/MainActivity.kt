@@ -9,7 +9,7 @@ import androidx.activity.enableEdgeToEdge
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
-import com.example.geekfindermg.data.memory.GeekMemoryManager
+import com.example.geekfindermg.data.local.GeekDbRepository
 import com.example.geekfindermg.domain.model.StoreFilter
 import com.example.geekfindermg.viewmodel.StoreListViewModel
 
@@ -17,7 +17,9 @@ class MainActivity : AppCompatActivity() {
 
     private lateinit var edtSearch: EditText
 
-    private val viewModel = StoreListViewModel(GeekMemoryManager.instance)
+    private val viewModel by lazy {
+        StoreListViewModel(GeekDbRepository.getInstance(applicationContext))
+    }
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
