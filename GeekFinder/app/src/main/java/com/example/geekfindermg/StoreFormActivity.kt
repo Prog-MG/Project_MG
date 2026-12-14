@@ -9,7 +9,7 @@ import androidx.appcompat.app.AlertDialog
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
-import com.example.geekfindermg.data.memory.GeekMemoryManager
+import com.example.geekfindermg.data.local.GeekDbRepository
 import com.example.geekfindermg.domain.model.PriceLevel
 import com.example.geekfindermg.domain.model.StoreCategory
 import com.example.geekfindermg.viewmodel.StoreFormViewModel
@@ -24,7 +24,9 @@ class StoreFormActivity : AppCompatActivity() {
 
     private var selectedCategory = StoreCategory.VIDEO_GAMES
     private var selectedPrice = PriceLevel.MEDIUM
-    private val viewModel = StoreFormViewModel(GeekMemoryManager.instance)
+    private val viewModel by lazy {
+        StoreFormViewModel(GeekDbRepository.getInstance(applicationContext))
+    }
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
